@@ -1,5 +1,5 @@
 {
-  "name": "sparqljs",
+  "name": "@jahed/sparqljs",
   "version": "3.7.4",
   "description": "A parser for the SPARQL query language",
   "author": "The SPARQL.js Authors",
@@ -12,10 +12,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jahed/SPARQL.js.git"
+    "url": "git+https://github.com/jahed/sparqljs.git"
   },
   "bugs": {
-    "url": "https://github.com/jahed/SPARQL.js/issues"
+    "url": "https://github.com/jahed/sparqljs/issues"
   },
   "funding": "https://jahed.dev/donate",
   "main": "sparql.js",
