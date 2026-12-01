@@ -4,3 +4,4 @@
 /lib/SparqlParser.js
 /spec/earl-*.ttl
 .tmp
+*.tgz

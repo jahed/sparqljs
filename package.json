@@ -2,7 +2,7 @@
   "name": "sparqljs",
   "version": "3.7.4",
   "description": "A parser for the SPARQL query language",
-  "author": "Ruben Verborgh <ruben.verborgh@gmail.com>",
+  "author": "The SPARQL.js Authors",
   "keywords": [
     "sparql",
     "rdf",
@@ -12,24 +12,29 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RubenVerborgh/SPARQL.js.git"
+    "url": "git+https://github.com/jahed/SPARQL.js.git"
   },
   "bugs": {
-    "url": "https://github.com/RubenVerborgh/SPARQL.js/issues"
+    "url": "https://github.com/jahed/SPARQL.js/issues"
   },
+  "funding": "https://jahed.dev/donate",
   "main": "sparql.js",
   "bin": {
     "sparqljs": "bin/sparql-to-json"
   },
   "files": [
+    "lib",
+    "bin",
     "sparql.js",
-    "lib/*.js",
-    "bin/*"
+    "AUTHORS"
   ],
   "scripts": {
-    "build": "jison lib/sparql.jison -p slr -m js -o lib/SparqlParser.js && echo 'module.exports=SparqlParser' >> lib/SparqlParser.js",
+    "all": "npm install && npm run lint && npm run build && npm test",
+    "build": "jison lib/sparql.jison -p slr -m js -o lib/SparqlParser.js && echo 'module.exports=SparqlParser;' >> lib/SparqlParser.js",
+    "format": "prettier -w .",
+    "lint": "echo 'Linter not configured.'",
     "test": "node --test \"test/**/*-test.js\"",
-    "prepublishOnly": "npm run build",
+    "version": "./scripts/version.sh",
     "spec:base": "rdf-test-suite spec/parser.js http://w3c.github.io/rdf-tests/sparql/sparql11/manifest-all.ttl -c .rdf-test-suite-cache/",
     "spec:query": "npm run spec:base -- -s http://www.w3.org/TR/sparql11-query/",
     "spec:update": "npm run spec:base -- -s http://www.w3.org/TR/sparql11-update/",
@@ -51,17 +56,8 @@
     "@tsconfig/node22": "^22.0.7",
     "@types/node": "^22.20.5",
     "jison": "0.4.18",
-    "pre-commit": "^1.2.2",
+    "prettier": "^3.10.1",
     "rdf-test-suite": "^1.25.0",
     "typescript": "5.8.x"
-  },
-  "browser": {
-    "_process": false,
-    "fs": false,
-    "path": false
-  },
-  "pre-commit": [
-    "build",
-    "test"
-  ]
+  }
 }
