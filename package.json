@@ -26,7 +26,8 @@
   "files": [
     "lib",
     "bin",
-    "sparql.js",
+    "index.js",
+    "index.d.ts",
     "AUTHORS"
   ],
   "scripts": {
