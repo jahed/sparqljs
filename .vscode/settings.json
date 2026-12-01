@@ -1,0 +1,49 @@
+{
+  "chat.disableAIFeatures": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.hover.delay": 1000,
+  "editor.quickSuggestionsDelay": 1000,
+  "editor.rulers": [
+    {
+      "column": 80
+    },
+    {
+      "column": 120
+    }
+  ],
+  "files.readonlyInclude": {
+    "package-lock.json": true
+  },
+  "indentRainbow.updateDelay": 1000,
+  "javascript.preferences.importModuleSpecifierEnding": "js",
+  "nodejs-testing.extensions": [
+    {
+      "extensions": [
+        "ts"
+      ],
+      "parameters": [
+        "--disable-warning=ExperimentalWarning",
+        "--experimental-strip-types",
+        "--experimental-test-isolation=none",
+        "--test-timeout=5000"
+      ]
+    }
+  ],
+  "nodejs-testing.include": [
+    "./tests/"
+  ],
+  "prettier.prettierPath": "./node_modules/prettier",
+  "search.exclude": {
+    "**/.tmp": true,
+    "**/artifacts": true,
+    "**/dist": true,
+    "**/package-lock.json": true
+  },
+  "typescript.preferences.importModuleSpecifierEnding": "js",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "workbench.hover.delay": 1000
+}
