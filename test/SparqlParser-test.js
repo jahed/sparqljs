@@ -1,5 +1,5 @@
 var { describe, it, beforeEach } = require("node:test");
-var SparqlParser = require("../sparql").Parser;
+var SparqlParser = require("..").Parser;
 
 var fs = require("fs");
 var { DataFactory } = require("rdf-data-factory");

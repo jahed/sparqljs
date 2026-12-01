@@ -18,7 +18,8 @@
     "url": "https://github.com/jahed/sparqljs/issues"
   },
   "funding": "https://jahed.dev/donate",
-  "main": "sparql.js",
+  "main": "index.js",
+  "types": "index.d.ts",
   "bin": {
     "sparqljs": "bin/sparql-to-json"
   },

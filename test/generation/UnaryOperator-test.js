@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
-const SparqlParser = require("../../sparql").Parser;
-const SparqlGenerator = require("../../sparql").Generator;
+const SparqlParser = require("../..").Parser;
+const SparqlGenerator = require("../..").Generator;
 const assert = require("node:assert/strict");
 
 describe("Unary Operator Support Test", function () {

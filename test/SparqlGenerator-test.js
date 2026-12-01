@@ -1,6 +1,6 @@
 var { describe, it } = require("node:test");
-var SparqlGenerator = require("../sparql").Generator;
-var SparqlParser = require("../sparql").Parser;
+var SparqlGenerator = require("..").Generator;
+var SparqlParser = require("..").Parser;
 
 var fs = require("fs"),
   assert = require("node:assert/strict");
