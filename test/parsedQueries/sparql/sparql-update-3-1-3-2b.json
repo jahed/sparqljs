@@ -3,6 +3,7 @@
   "updates": [
     {
       "updateType": "insertdelete",
+      "delete": [],
       "insert": [
         {
           "type": "graph",
@@ -42,7 +43,6 @@
           }
         }
       ],
-      "delete": [],
       "where": [
         {
           "type": "graph",

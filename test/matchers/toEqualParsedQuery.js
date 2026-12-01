@@ -1,40 +1,15 @@
-const diff = require('jest-diff');
+const assert = require('node:assert/strict');
 const {Wildcard} = require('../../lib/Wildcard');
 const {BlankNode, Variable, NamedNode, DefaultGraph, Quad} = require('rdf-data-factory');
 
 function toEqualParsedQuery(received, expected) {
-    const options = {
-        isNot: this.isNot,
-        promise: this.promise,
-    };
-
-    let message;
-    let pass;
-
-    pass = objectsEqual(received, expected);
-    message = pass
-        ? () =>
-            this.utils.matcherHint('toEqualParsedQuery', undefined, undefined, options) +
-            '\n\n' +
-            `Expected: ${this.utils.printExpected(expected)}\n` +
-            `Received: ${this.utils.printReceived(received)}`
-        : () => {
-            const diffString = diff(expected, received, {
-                expand: this.expand,
-            });
-            return (
-                this.utils.matcherHint('toEqualParsedQuery', undefined, undefined, options) +
-                '\n\n' +
-                (diffString && diffString.includes('- Expect')
-                    ? `Difference:\n\n${diffString}`
-                    : `Expected: ${this.utils.printExpected(expected)}\n` +
-                    `Received: ${this.utils.printReceived(received)}`)
-            );
-        };
-
-
-
-    return {actual: received, message, pass};
+    if (!objectsEqual(received, expected)) {
+        throw new assert.AssertionError({
+            actual: received,
+            expected,
+            operator: 'deepStrictEqual',
+        });
+    }
 }
 
 

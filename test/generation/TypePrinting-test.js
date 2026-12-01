@@ -1,6 +1,7 @@
+const { describe, it } = require("node:test");
 const SparqlParser = require("../../sparql").Parser;
 const SparqlGenerator = require("../../sparql").Generator;
-const expect = require("expect");
+const assert = require("node:assert/strict");
 
 const queryString = `SELECT ?toto WHERE {
   VALUES ?toto {
@@ -43,7 +44,7 @@ describe("Generation - Type Option", function () {
   }
 }`;
       const outputQueryString = generateSparql(queryString);
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
     it("should not generate type with false option", function () {
       const expected = `SELECT ?toto WHERE {
@@ -54,7 +55,7 @@ describe("Generation - Type Option", function () {
       const outputQueryString = generateSparql(queryString, {
         explicitDatatype: false,
       });
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
     it("should generate type with true option", function () {
       const expected = `SELECT ?toto WHERE {
@@ -65,7 +66,7 @@ describe("Generation - Type Option", function () {
       const outputQueryString = generateSparql(queryString, {
         explicitDatatype: true,
       });
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
   });
 
@@ -78,7 +79,7 @@ describe("Generation - Type Option", function () {
   }
 }`;
       const outputQueryString = generateSparql(queryInteger);
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
     it("should not generate type with false option", function () {
       const expected = `SELECT ?toto WHERE {
@@ -89,7 +90,7 @@ describe("Generation - Type Option", function () {
       const outputQueryString = generateSparql(queryInteger, {
         explicitDatatype: false,
       });
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
     it("should generate type with true option", function () {
       const expected = `SELECT ?toto WHERE {
@@ -100,7 +101,7 @@ describe("Generation - Type Option", function () {
       const outputQueryString = generateSparql(queryInteger, {
         explicitDatatype: true,
       });
-      expect(expected).toEqual(outputQueryString);
+      assert.strictEqual(outputQueryString, expected);
     });
   });
 });

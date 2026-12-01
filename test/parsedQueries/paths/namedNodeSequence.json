@@ -1,15 +1,15 @@
 {
+  "type": "path",
+  "pathType": "/",
   "items": [
     {
       "termType": "NamedNode",
       "value": "http://example.org/a"
     },
     {
-    "termType": "NamedNode",
-    "value": "http://example.org/b"
+      "termType": "NamedNode",
+      "value": "http://example.org/b"
     }
   ],
-  "pathType": "/",
-  "prefixes": {},
-  "type": "path"
+  "prefixes": {}
 }

@@ -1,12 +1,12 @@
 {
   "queryType": "SELECT",
+  "distinct": true,
   "variables": [
     {
       "termType": "Variable",
       "value": "name"
     }
   ],
-  "distinct": true,
   "where": [
     {
       "type": "bgp",

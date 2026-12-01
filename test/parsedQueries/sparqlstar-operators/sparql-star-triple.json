@@ -1,13 +1,10 @@
 {
-  "prefixes": {
-    "ex": "http://example.com/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  },
   "queryType": "SELECT",
-  "type": "query",
   "variables": [
     {
       "expression": {
+        "type": "operation",
+        "operator": "triple",
         "args": [
           {
             "termType": "Variable",
@@ -21,9 +18,7 @@
             "termType": "Variable",
             "value": "o"
           }
-        ],
-        "operator": "triple",
-        "type": "operation"
+        ]
       },
       "variable": {
         "termType": "Variable",
@@ -33,23 +28,28 @@
   ],
   "where": [
     {
+      "type": "bgp",
       "triples": [
         {
-          "object": {
+          "subject": {
             "termType": "Variable",
-            "value": "o"
+            "value": "s"
           },
           "predicate": {
             "termType": "Variable",
             "value": "p"
           },
-          "subject": {
+          "object": {
             "termType": "Variable",
-            "value": "s"
+            "value": "o"
           }
         }
-      ],
-      "type": "bgp"
+      ]
     }
-  ]
+  ],
+  "type": "query",
+  "prefixes": {
+    "ex": "http://example.com/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  }
 }

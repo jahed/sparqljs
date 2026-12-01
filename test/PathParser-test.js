@@ -1,13 +1,11 @@
+var { describe, it, beforeEach } = require('node:test');
 var SparqlParser = require('../sparql').Parser;
 
 var fs = require('fs');
 var { DataFactory } = require('rdf-data-factory');
+var { stringifyJSON } = require('./parseJSON');
 
-var expect = require("expect");
-var toEqualParsedQuery = require("./matchers/toEqualParsedQuery");
-expect.extend({
-  toEqualParsedQuery,
-});
+var assert = require("node:assert/strict");
 
 var dataFactory = new DataFactory();
 var queriesPath = __dirname + '/../queries/';
@@ -43,15 +41,15 @@ function testQueries(directory, settings) {
     var parsedQueryFile = parsedQueriesPath + directory + '/' + query + '.json';
     if (settings.mustError || !fs.existsSync(parsedQueryFile)) {
       it('should error when parsing query "' + query + '"', function () {
-        expect(() => parser.parse(sparql)).toThrow();
+        assert.throws(() => parser.parse(sparql));
       });
     }
     else {
-      it('should correctly parse query "' + query + '"', function () {
-        var parsedQuery = parseJSON(fs.readFileSync(parsedQueryFile, 'utf8'));
-
+      it('should correctly parse query "' + query + '"', function (t) {
         const parsed = parser.parse(sparql);
-        expect(parsed).toEqualParsedQuery(parsedQuery);
+        t.assert.fileSnapshot(parsed, parsedQueryFile, {
+          serializers: [stringifyJSON],
+        });
       });
     }
   });

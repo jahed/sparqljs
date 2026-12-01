@@ -28,7 +28,7 @@
   ],
   "scripts": {
     "build": "jison lib/sparql.jison -p slr -m js -o lib/SparqlParser.js && echo 'module.exports=SparqlParser' >> lib/SparqlParser.js",
-    "test": "mocha",
+    "test": "node --test \"test/**/*-test.js\"",
     "prepublishOnly": "npm run build",
     "spec:base": "rdf-test-suite spec/parser.js http://w3c.github.io/rdf-tests/sparql/sparql11/manifest-all.ttl -c .rdf-test-suite-cache/",
     "spec:query": "npm run spec:base -- -s http://www.w3.org/TR/sparql11-query/",
@@ -41,17 +41,19 @@
     "spec:earl": "npm run spec:earl:query && npm run spec:earl:update && npm run spec:earl:star"
   },
   "engines": {
-    "node": "^12.22.0 || ^14.17.0 || >=16.0.0"
+    "node": ">=22.11.0"
   },
   "dependencies": {
-    "rdf-data-factory": "^1.1.2"
+    "rdf-data-factory": "^2.1.0"
   },
   "devDependencies": {
-    "expect": "^24.9.0",
+    "@tsconfig/node-ts": "^23.6.5",
+    "@tsconfig/node22": "^22.0.7",
+    "@types/node": "^22.20.5",
     "jison": "0.4.18",
-    "mocha": "^10.1.0",
     "pre-commit": "^1.2.2",
-    "rdf-test-suite": "^1.25.0"
+    "rdf-test-suite": "^1.25.0",
+    "typescript": "5.8.x"
   },
   "browser": {
     "_process": false,

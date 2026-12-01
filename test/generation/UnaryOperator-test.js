@@ -1,6 +1,7 @@
+const { describe, it } = require('node:test');
 const SparqlParser = require('../../sparql').Parser;
 const SparqlGenerator = require('../../sparql').Generator;
-const expect = require('expect');
+const assert = require('node:assert/strict');
 
 describe('Unary Operator Support Test', function () {
 
@@ -32,6 +33,6 @@ describe('Unary Operator Support Test', function () {
     const trimedInputQuery = query.replace(/  /g, " ");
     const trimedOutputQuery = outputQueryString.replace(/  /g, " ");
 
-    expect(trimedOutputQuery).toEqual(trimedInputQuery);
+    assert.strictEqual(trimedOutputQuery, trimedInputQuery);
   });
 });

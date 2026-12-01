@@ -3,3 +3,4 @@
 /node_modules
 /lib/SparqlParser.js
 /spec/earl-*.ttl
+.tmp

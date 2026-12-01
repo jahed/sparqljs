@@ -48,17 +48,17 @@
       "type": "filter",
       "expression": {
         "type": "functionCall",
-        "function": {
-          "termType": "NamedNode",
-          "value": "http://example.org/functions#even"
-        },
         "args": [
           {
             "termType": "Variable",
             "value": "id"
           }
         ],
-        "distinct": false
+        "distinct": false,
+        "function": {
+          "termType": "NamedNode",
+          "value": "http://example.org/functions#even"
+        }
       }
     }
   ],

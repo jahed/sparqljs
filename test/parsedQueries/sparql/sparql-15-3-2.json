@@ -1,12 +1,12 @@
 {
   "queryType": "SELECT",
+  "reduced": true,
   "variables": [
     {
       "termType": "Variable",
       "value": "name"
     }
   ],
-  "reduced": true,
   "where": [
     {
       "type": "bgp",

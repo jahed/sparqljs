@@ -1,13 +1,12 @@
+var { describe, it, beforeEach } = require('node:test');
 var SparqlParser = require('../sparql').Parser;
 
 var fs = require('fs');
 var { DataFactory } = require('rdf-data-factory');
+var { parseJSON, stringifyJSON } = require('./parseJSON');
 
-var expect = require("expect");
+var assert = require("node:assert/strict");
 var toEqualParsedQuery = require("../test/matchers/toEqualParsedQuery");
-expect.extend({
-  toEqualParsedQuery,
-});
 
 var dataFactory = new DataFactory();
 var queriesPath = __dirname + '/../queries/';
@@ -55,9 +54,9 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain('Parse error on line 1');
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes('Parse error on line 1'));
   });
 
   it('should throw an error on a projection of ungrouped variable', function () {
@@ -66,9 +65,9 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain("Projection of ungrouped variable (?o)");
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes("Projection of ungrouped variable (?o)"));
   });
 
   describe('with skipValidation enabled', function() {
@@ -83,7 +82,7 @@ describe('A SPARQL parser', function () {
       // When `skipValidation` is false, this call would throw:
       // `Projection of ungrouped variable (?s)`
       var groups = parserWithoutValidation.parse(query).where;
-      expect(groups[0].type).toBe("bgp");
+      assert.strictEqual(groups[0].type, "bgp");
     });
 
     it('should not throw undefined-property error on a valid query', function () {
@@ -91,7 +90,7 @@ describe('A SPARQL parser', function () {
       // When `skipValidation` is false, the thrown error would be:
       // `Cannot read property 'map' of undefined`
       var groups = parserWithoutValidation.parse(query).where;
-      expect(groups[0].type).toBe("bgp");
+      assert.strictEqual(groups[0].type, "bgp");
     });
   })
 
@@ -101,9 +100,9 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain("Use of ungrouped variable in projection of operation (?p)");
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes("Use of ungrouped variable in projection of operation (?p)"));
   });
 
   it('should throw an error on an invalid bindscope', function () {
@@ -112,9 +111,9 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain("Variable used to bind is already bound (?o1)");
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes("Variable used to bind is already bound (?o1)"));
   });
 
   it('should throw an error on an invalid selectscope', function () {
@@ -123,17 +122,17 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain("Target id of 'AS' (?X) already used in subquery");
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes("Target id of 'AS' (?X) already used in subquery"));
   });
 
   it('should preserve BGP and filter pattern order', function () {
     var query = 'SELECT * { ?s ?p "1" . FILTER(true) . ?s ?p "2"  }';
     var groups = parser.parse(query).where;
-    expect(groups[0].type).toBe("bgp");
-    expect(groups[1].type).toBe("filter");
-    expect(groups[2].type).toBe("bgp");
+    assert.strictEqual(groups[0].type, "bgp");
+    assert.strictEqual(groups[1].type, "filter");
+    assert.strictEqual(groups[2].type, "bgp");
   });
 
   describe('with pre-defined prefixes', function () {
@@ -146,7 +145,7 @@ describe('A SPARQL parser', function () {
       predicate: dataFactory.namedNode('ex:def#b'),
       object: dataFactory.literal("")};
 
-      expect(parser.parse(query).where[0].triples[0]).toEqual(result_json);
+      assert.deepStrictEqual(parser.parse(query).where[0].triples[0], result_json);
     });
 
     it('should allow temporarily overriding prefixes', function () {
@@ -155,18 +154,18 @@ describe('A SPARQL parser', function () {
         predicate:dataFactory.namedNode("ex:def#b"),
         object: dataFactory.literal(""),
       };
-      expect(parser.parse(query).where[0].triples[0]).toEqualParsedQuery(result);
+      toEqualParsedQuery(parser.parse(query).where[0].triples[0], result);
 
       var query2 = 'SELECT * { a:a b:b "" }';
       var result2 = {subject: dataFactory.namedNode("ex:abc#a"),
         predicate:dataFactory.namedNode("ex:def#b"),
         object: dataFactory.literal(""),
       };
-      expect(parser.parse(query2).where[0].triples[0]).toEqualParsedQuery(result2);
+      toEqualParsedQuery(parser.parse(query2).where[0].triples[0], result2);
     });
 
     it('should not change the original prefixes', function () {
-      expect(prefixes).toEqual({ a: 'ex:abc#', b: 'ex:def#' });
+      assert.deepStrictEqual(prefixes, { a: 'ex:abc#', b: 'ex:def#' });
     });
 
     it('should not take over changes to the original prefixes', function () {
@@ -177,7 +176,7 @@ describe('A SPARQL parser', function () {
       };
       prefixes.a = 'ex:xyz#';
 
-      expect(parser.parse(query).where[0].triples[0]).toEqualParsedQuery(result);
+      toEqualParsedQuery(parser.parse(query).where[0].triples[0], result);
     });
   });
 
@@ -191,12 +190,12 @@ describe('A SPARQL parser', function () {
         object: dataFactory.literal("")
       };
 
-      expect(parser.parse(query).where[0].triples[0]).toEqualParsedQuery(result);
+      toEqualParsedQuery(parser.parse(query).where[0].triples[0], result);
     });
 
     it('should work after a previous query failed', function () {
       var badQuery = 'SELECT * { <> <#b> "" } invalid!';
-      expect(() => parser.parse(badQuery)).toThrow(Error);
+      assert.throws(() => parser.parse(badQuery), Error);
 
       var goodQuery = 'SELECT * { <> <#b> "" }';
 
@@ -206,7 +205,7 @@ describe('A SPARQL parser', function () {
         object: dataFactory.literal("")
       };
       var data = parser.parse(goodQuery);
-      expect(data.where[0].triples[0]).toEqualParsedQuery(result);
+      toEqualParsedQuery(data.where[0].triples[0], result);
     });
   });
 
@@ -215,9 +214,9 @@ describe('A SPARQL parser', function () {
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain('Cannot resolve relative IRI a because no base IRI was set.');
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes('Cannot resolve relative IRI a because no base IRI was set.'));
   });
 
   describe('with group collapsing disabled', function () {
@@ -251,14 +250,14 @@ describe('A SPARQL parser', function () {
         }
       ];
 
-      expect(parser.parse(query).where).toEqualParsedQuery(result);
+      toEqualParsedQuery(parser.parse(query).where, result);
     });
 
     it('should still collapse immediate union groups', function () {
       var query = 'SELECT * WHERE { { ?s ?p ?o } UNION { ?a ?b ?c } }';
       var result = '[{"type":"union","patterns":[{"type":"bgp","triples":[{"subject":{"termType":"Variable","value":"s"},"predicate":{"termType":"Variable","value":"p"},"object":{"termType":"Variable","value":"o"}}]},{"type":"bgp","triples":[{"subject":{"termType":"Variable","value":"a"},"predicate":{"termType":"Variable","value":"b"},"object":{"termType":"Variable","value":"c"}}]}]}]';
 
-      expect(parser.parse(query).where).toEqualParsedQuery(parseJSON(result));
+      toEqualParsedQuery(parser.parse(query).where, parseJSON(result));
     });
   });
 
@@ -267,21 +266,21 @@ describe('A SPARQL parser', function () {
     const expectedErrorMessage = 'SPARQL-star support is not enabled';
 
     it('should throw an error on RDF* triple in projection', function () {
-      expect(() => parser.parse(
+      assert.throws(() => parser.parse(
         'SELECT (<< <ex:s> a <ex:o> >> as ?x) WHERE { }'
-      )).toThrow(expectedErrorMessage);
+      ), new RegExp(expectedErrorMessage));
     });
 
     it('should throw an error on RDF* triple in BGP', function () {
-      expect(() => parser.parse(
+      assert.throws(() => parser.parse(
         'SELECT * WHERE { << ?s ?p ?o >> ?p2 ?o2 }'
-      )).toThrow(expectedErrorMessage);
+      ), new RegExp(expectedErrorMessage));
     });
 
     it('should throw an error on RDF* triple in BIND', function () {
-      expect(() => parser.parse(
+      assert.throws(() => parser.parse(
         'SELECT * WHERE { BIND(<< <ex:s> <ex:p> 42 >> as ?x) }'
-      )).toThrow(expectedErrorMessage);
+      ), new RegExp(expectedErrorMessage));
     });
   });
 
@@ -291,9 +290,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal blank node in BGP');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal blank node in BGP'));
     });
 
     it('should not throw on blank nodes in INSERT clause', function () {
@@ -301,7 +300,7 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).toBeNull();
+      assert.strictEqual(error, null);
     });
 
     it('should throw on blank nodes in compact DELETE clause', function () {
@@ -309,9 +308,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal blank node in BGP');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal blank node in BGP'));
     });
 
     it('should throw on variables in DELETE DATA clause', function () {
@@ -319,9 +318,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal variable in BGP');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal variable in BGP'));
     });
 
     it('should throw on blank nodes in DELETE DATA clause', function () {
@@ -329,9 +328,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal blank node in BGP');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal blank node in BGP'));
     });
 
     it('should throw on variables in DELETE DATA clause with GRAPH', function () {
@@ -339,9 +338,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal variable in GRAPH');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal variable in GRAPH'));
     });
 
     it('should throw on variables in INSERT DATA clause', function () {
@@ -349,9 +348,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal variable in BGP');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal variable in BGP'));
     });
 
     it('should throw on variables in DELETE DATA clause with GRAPH', function () {
@@ -359,9 +358,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected illegal variable in GRAPH');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected illegal variable in GRAPH'));
     });
 
     it('should not throw on reused blank nodes in one INSERT DATA clause', function () {
@@ -369,7 +368,7 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).toBeNull();
+      assert.strictEqual(error, null);
     });
 
     it('should throw on reused blank nodes across INSERT DATA clauses', function () {
@@ -377,9 +376,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected reuse blank node across different INSERT DATA clauses');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected reuse blank node across different INSERT DATA clauses'));
     });
 
     it('should throw on reused blank nodes across INSERT DATA clauses with GRAPH', function () {
@@ -387,9 +386,9 @@ describe('A SPARQL parser', function () {
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Detected reuse blank node across different INSERT DATA clauses');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Detected reuse blank node across different INSERT DATA clauses'));
     });
 
     it('should not throw on comment between INSERT and DATA', function () {
@@ -399,7 +398,7 @@ DATA { GRAPH <ex:G> { <ex:s> <ex:p> 'o1', 'o2', 'o3' } }`, error = null;
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).toBeNull();
+      assert.strictEqual(error, null);
     });
 
     it('should not throw on comment after INSERT that could be confused with DATA', function () {
@@ -408,7 +407,7 @@ DATA { GRAPH <ex:G> { <ex:s> <ex:p> 'o1', 'o2', 'o3' } }`, error = null;
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).toBeNull();
+      assert.strictEqual(error, null);
     });
 
     it('should throw on commented DATA after INSERT', function () {
@@ -416,9 +415,9 @@ DATA { GRAPH <ex:G> { <ex:s> <ex:p> 'o1', 'o2', 'o3' } }`, error = null;
       try { parser.parse(query); }
       catch (e) { error = e; }
 
-      expect(error).not.toBeUndefined();
-      expect(error).toBeInstanceOf(Error);
-      expect(error.message).toContain('Parse error');
+      assert.notStrictEqual(error, undefined);
+      assert.ok(error instanceof Error);
+      assert.ok(error.message.includes('Parse error'));
     });
   });
 
@@ -428,9 +427,9 @@ DATA { GRAPH <ex:G> { <ex:s> <ex:p> 'o1', 'o2', 'o3' } }`, error = null;
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).not.toBeUndefined();
-    expect(error).toBeInstanceOf(Error);
-    expect(error.message).toContain("Invalid unicode codepoint of surrogate pair without corresponding codepoint");
+    assert.notStrictEqual(error, undefined);
+    assert.ok(error instanceof Error);
+    assert.ok(error.message.includes("Invalid unicode codepoint of surrogate pair without corresponding codepoint"));
   });
 
   it('should not throw an error on unicode codepoint escaping in literal with complete surrogate pair', function () {
@@ -439,7 +438,7 @@ DATA { GRAPH <ex:G> { <ex:s> <ex:p> 'o1', 'o2', 'o3' } }`, error = null;
     try { parser.parse(query); }
     catch (e) { error = e; }
 
-    expect(error).toBeNull();
+    assert.strictEqual(error, null);
   });
 });
 
@@ -456,15 +455,15 @@ function testQueries(directory, settings) {
     var parsedQueryFile = parsedQueriesPath + directory + '/' + query + '.json';
     if (settings.mustError || !fs.existsSync(parsedQueryFile)) {
       it('should error when parsing query "' + query + '"', function () {
-        expect(() => parser.parse(sparql)).toThrow();
+        assert.throws(() => parser.parse(sparql));
       });
     }
     else {
-      it('should correctly parse query "' + query + '"', function () {
-        var parsedQuery = parseJSON(fs.readFileSync(parsedQueryFile, 'utf8'));
-
+      it('should correctly parse query "' + query + '"', function (t) {
         const parsed = parser.parse(sparql);
-        expect(parsed).toEqualParsedQuery(parsedQuery);
+        t.assert.fileSnapshot(parsed, parsedQueryFile, {
+          serializers: [stringifyJSON],
+        });
       });
     }
   });
