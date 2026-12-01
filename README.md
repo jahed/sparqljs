@@ -1,9 +1,9 @@
 # @jahed/sparqljs
 
 [![npm](https://img.shields.io/npm/v/@jahed/sparqljs.svg)](https://www.npmjs.com/package/@jahed/sparqljs)
-[![author](https://img.shields.io/badge/author-jahed-%23007fff)](https://jahed.dev/)
+[![maintainer](https://img.shields.io/badge/author-jahed-%23007fff)](https://jahed.dev/)
 
-A SPARQL 1.1 parser for JavaScript
+A SPARQL 1.1 parser for JavaScript.
 
 This project is a continuation of [RubenVerborgh/SPARQL.js](https://github.com/RubenVerborgh/SPARQL.js) which is no longer maintained. For additional history, check out that project's repository.
 
