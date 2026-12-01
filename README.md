@@ -1,4 +1,5 @@
 # SPARQL.js – A SPARQL 1.1 parser for JavaScript
+
 [![Build Status](https://github.com/RubenVerborgh/SPARQL.js/workflows/CI/badge.svg)](https://github.com/RubenVerborgh/SPARQL.js/actions)
 [![npm version](https://badge.fury.io/js/sparqljs.svg)](https://www.npmjs.com/package/sparqljs)
 [![DOI](https://zenodo.org/badge/22990236.svg)](https://zenodo.org/badge/latestdoi/22990236)
@@ -17,7 +18,9 @@ under the `sparqlStar` option.
 It fully supports the [SPARQL 1.1 specification](http://www.w3.org/TR/sparql11-query/), including [property paths](http://www.w3.org/TR/sparql11-query/#propertypaths), [federation](http://www.w3.org/TR/sparql11-federated-query/), and [updates](http://www.w3.org/TR/sparql11-update/).
 
 ## Usage
+
 ### Library
+
 ```JavaScript
 // Parse a SPARQL query to a JSON object
 var SparqlParser = require('sparqljs').Parser;
@@ -32,6 +35,7 @@ var generator = new SparqlGenerator({ /* prefixes, baseIRI, factory, sparqlStar 
 parsedQuery.variables = ['?mickey'];
 var generatedQuery = generator.stringify(parsedQuery);
 ```
+
 Set `sparqlStar` to `true` to allow [SPARQL*](https://blog.liu.se/olafhartig/2019/01/10/position-statement-rdf-star-and-sparql-star/) syntax.
 
 Set `pathOnly` to `true` to parse SPARQL paths such as `foaf:name/foaf:knows` rather than the full SPARQL Algebra.
@@ -52,16 +56,20 @@ var parsedQuery = parser.parse(
 ```
 
 ### Standalone
+
 ```bash
 $ sparql-to-json --strict query.sparql
 ```
+
 Parse [SPARQL*](https://blog.liu.se/olafhartig/2019/01/10/position-statement-rdf-star-and-sparql-star/) syntax by default.
 For pure [SPARQL 1.1](http://www.w3.org/TR/sparql11-query/), use the `--strict` flag.
 
 ## Representation
+
 Queries are represented in a JSON structure. The most easy way to get acquainted with this structure is to try the examples in the `queries` folder through `sparql-to-json`. All examples of the [SPARQL 1.1 specification](http://www.w3.org/TR/sparql11-query/) have been included, in case you wonder how a specific syntactical construct is represented.
 
 Here is a simple query in SPARQL:
+
 ```SPARQL
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 SELECT ?p ?c WHERE {
@@ -72,6 +80,7 @@ SELECT ?p ?c WHERE {
 ```
 
 And here is the same query in JSON:
+
 ```JSON
 {
   "queryType": "SELECT",
@@ -149,15 +158,18 @@ And here is the same query in JSON:
 The representation of triples uses the [RDF/JS representation](http://rdf.js.org/).
 
 ## Installation
+
 ```bash
 $ [sudo] npm [-g] install sparqljs
 ```
 
 # License, status and contributions
+
 The SPARQL.js library is copyrighted by [Ruben Verborgh](http://ruben.verborgh.org/)
 and released under the [MIT License](https://github.com/RubenVerborgh/SPARQL.js/blob/master/LICENSE.md).
 
 [Contributions are welcome](https://github.com/RubenVerborgh/SPARQL.js/blob/master/CONTRIBUTING.md), and bug reports or pull requests are always helpful.
 
 ## Contributors
+
 - Thanks to [Tim Ermilov](https://github.com/yamalight) for [driving the SPARQL generator](https://github.com/RubenVerborgh/SPARQL.js/pull/9)

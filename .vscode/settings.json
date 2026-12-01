@@ -22,9 +22,7 @@
   "javascript.preferences.importModuleSpecifierEnding": "js",
   "nodejs-testing.extensions": [
     {
-      "extensions": [
-        "ts"
-      ],
+      "extensions": ["ts"],
       "parameters": [
         "--disable-warning=ExperimentalWarning",
         "--experimental-strip-types",
@@ -33,9 +31,7 @@
       ]
     }
   ],
-  "nodejs-testing.include": [
-    "./tests/"
-  ],
+  "nodejs-testing.include": ["./tests/"],
   "prettier.prettierPath": "./node_modules/prettier",
   "search.exclude": {
     "**/.tmp": true,

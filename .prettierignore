@@ -1,1 +1,3 @@
 lib/SparqlParser.js
+test/parsedQueries
+test/unusedPrefixes

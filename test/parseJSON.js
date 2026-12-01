@@ -16,9 +16,15 @@ function restoreUndefined(object) {
 
 // Serializes a JSON object, preserving `undefined` values
 function stringifyJSON(object) {
-  return JSON.stringify(object, function (_, value) {
-    return value === undefined ? "{undefined}" : value;
-  }, 2) + "\n";
+  return (
+    JSON.stringify(
+      object,
+      function (_, value) {
+        return value === undefined ? "{undefined}" : value;
+      },
+      2,
+    ) + "\n"
+  );
 }
 
 module.exports = { parseJSON, stringifyJSON };

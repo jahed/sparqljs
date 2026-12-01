@@ -29,7 +29,7 @@ function generateSparql(inputStringQuery, options) {
     outputQueryString = generator.stringify(selectQueryAST);
   } catch (e) {
     throw Error(
-      `Could not generate "${JSON.parse(selectQueryAST, null, 2)}" :\n${e}`
+      `Could not generate "${JSON.parse(selectQueryAST, null, 2)}" :\n${e}`,
     );
   }
   return outputQueryString;
@@ -69,7 +69,6 @@ describe("Generation - Type Option", function () {
       assert.strictEqual(outputQueryString, expected);
     });
   });
-
 
   describe("Integer Type Generation Tests", function () {
     it("should not generate type by default", function () {

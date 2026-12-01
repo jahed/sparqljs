@@ -3,7 +3,7 @@ var SparqlGenerator = require("../sparql").Generator;
 var SparqlParser = require("../sparql").Parser;
 
 var fs = require("fs"),
-  assert = require('node:assert/strict');
+  assert = require("node:assert/strict");
 var { parseJSON } = require("./parseJSON");
 
 var toEqualParsedQuery = require("../test/matchers/toEqualParsedQuery");
@@ -36,14 +36,14 @@ describe("A SPARQL generator", function () {
 
   queriesWithUnusedPrefixes.forEach(function (query) {
     var parsedQueryFile = unusedPrefixesPath + query + ".json";
-    var generatedQueryFile = unusedPrefixesPath + query + '.sparql';
+    var generatedQueryFile = unusedPrefixesPath + query + ".sparql";
     if (!fs.existsSync(generatedQueryFile)) return;
 
     it('should remove unused prefixes from "' + query + '"', function (t) {
       var parsedQuery = parseJSON(fs.readFileSync(parsedQueryFile, "utf8"));
       var generatedQuery = defaultGenerator.stringify(parsedQuery);
       t.assert.fileSnapshot(generatedQuery, generatedQueryFile, {
-        serializers: [(value) => value + '\n'],
+        serializers: [(value) => value + "\n"],
       });
     });
   });

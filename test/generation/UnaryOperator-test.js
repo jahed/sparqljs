@@ -1,11 +1,10 @@
-const { describe, it } = require('node:test');
-const SparqlParser = require('../../sparql').Parser;
-const SparqlGenerator = require('../../sparql').Generator;
-const assert = require('node:assert/strict');
+const { describe, it } = require("node:test");
+const SparqlParser = require("../../sparql").Parser;
+const SparqlGenerator = require("../../sparql").Generator;
+const assert = require("node:assert/strict");
 
-describe('Unary Operator Support Test', function () {
-
-  it('should unparse unary plus and minus', function () {
+describe("Unary Operator Support Test", function () {
+  it("should unparse unary plus and minus", function () {
     const query = `SELECT ?toto WHERE {
   VALUES ?toto {
     "-5"^^<http://www.w3.org/2001/XMLSchema#integer>
@@ -27,7 +26,9 @@ describe('Unary Operator Support Test', function () {
     try {
       outputQueryString = generator.stringify(selectQueryAST);
     } catch (e) {
-      throw Error(`Could not generate "${JSON.parse(selectQueryAST, null, 2)}" :\n${e}`);
+      throw Error(
+        `Could not generate "${JSON.parse(selectQueryAST, null, 2)}" :\n${e}`,
+      );
     }
 
     const trimedInputQuery = query.replace(/  /g, " ");

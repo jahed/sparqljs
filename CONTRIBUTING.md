@@ -1,4 +1,5 @@
 # How to contribute
+
 - Fork the repository on [GitHub](https://github.com/) and create a [pull request](https://help.github.com/articles/using-pull-requests).
 - [Contact me first](http://ruben.verborgh.org/) if you plan to implement a larger feature, as I might have specific ideas on how this is done best.
 - Each feature must be accompanied by a test.
